@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/* ── Design tokens ─────────────────────────────────────────────────────────
+   Derived from the real photos in public/media:
+   - sand ground + sunlit paper  → --color-sand / --color-paper
+   - honey cedar glow (workbench sign) → --color-oak
+   - charred live edges → --color-burnt
+   - terracotta mug + Shali clay arch → --color-clay
+   - palm groves in the Siwa poster → --color-palm
+   - gold embroidery + yellow rope bracelets → --color-brass
+──────────────────────────────────────────────────────────────────────────── */
+@theme {
+  --color-burnt: #362114;
+  --color-burnt-deep: #241509;
+  --color-oak: #c08a4e;
+  --color-oak-light: #d9a86b;
+  --color-sand: #f1e7d4;
+  --color-paper: #f7f0e3;
+  --color-clay: #a8452c;
+  --color-clay-deep: #8a3a24;
+  --color-palm: #4a5d3a;
+  --color-brass: #c9a227;
+  --color-ink-soft: #6b5138;
+
+  --font-display: var(--font-fraunces), var(--font-aref-ruqaa), serif;
+  --font-body: var(--font-inter), var(--font-tajawal), sans-serif;
+
+  --shadow-lift: 0 14px 40px -18px rgb(54 33 20 / 0.35);
+
+  --animate-marquee: marquee 42s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+:root {
+  color-scheme: light only;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-sand);
+  color: var(--color-burnt);
+  font-family: var(--font-body);
+  /* paper-fibre texture you feel, not see */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Display type: Fraunces for Latin, Aref Ruqaa glyphs fall through for Arabic */
+h1, h2, h3, .heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+:lang(ar) h1, :lang(ar) h2, :lang(ar) h3, :lang(ar) .heading {
+  letter-spacing: 0;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+::selection {
+  background: var(--color-brass);
+  color: var(--color-burnt-deep);
+}
+
+/* Visible focus everywhere, brand-coloured */
+:focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Hairline separations instead of shadows */
+.hairline {
+  border: 1px solid rgb(54 33 20 / 0.16);
+}
+.hairline-b {
+  border-bottom: 1px solid rgb(54 33 20 / 0.16);
+}
+
+/* Siwan embroidery-inspired border: layered thin lines like stitched thread */
+.stitched {
+  position: relative;
+  border: 1px solid rgb(54 33 20 / 0.28);
+}
+.stitched::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed rgb(169 69 44 / 0.4);
+  pointer-events: none;
+}
+
+/* Wood-grain band texture for section backgrounds */
+.wood-band {
+  background-color: var(--color-burnt);
+  color: var(--color-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.012 0.09' numOctaves='3' seed='7'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23w)' opacity='0.10'/%3E%3C/svg%3E");
+}
+
+/* Slow zoom for product imagery on hover */
+.img-zoom {
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .img-zoom {
+  transform: scale(1.06);
+}
+
+/* Physical button press */
+.press {
+  transition: transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+.press:active {
+  transform: translateY(2px) scale(0.985);
+}
+
+/* Skeleton shimmer */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.85; }
+}
+.skeleton {
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+  background: rgb(192 138 78 / 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
