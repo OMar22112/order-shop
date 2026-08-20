@@ -12,9 +12,9 @@ const img = (slug: string, n: number) =>
 
 const categories = [
   { slug: "keychains", nameAr: "ميداليات مفاتيح", nameEn: "Keychains", image: "/media/market-stall-keychains.jpg", sort: 1 },
-  { slug: "coasters", nameAr: "قواعد أكواب", nameEn: "Coasters", image: "/media/market-stall-keychains.jpg", sort: 2 },
-  { slug: "signs", nameAr: "لوحات خشبية", nameEn: "Live-edge Signs", image: "/media/live-edge-sign-workbench.jpg", sort: 3 },
-  { slug: "custom", nameAr: "طلبات خاصة", nameEn: "Custom Orders", image: "/media/siwa-oasis-poster.jpg", sort: 4 },
+  { slug: "coasters", nameAr: "قواعد أكواب", nameEn: "Coasters", image: "/media/showcase-dated-coaster.jpg", sort: 2 },
+  { slug: "signs", nameAr: "لوحات خشبية", nameEn: "Live-edge Signs", image: "/media/showcase-movie-sign.jpg", sort: 3 },
+  { slug: "custom", nameAr: "طلبات خاصة", nameEn: "Custom Orders", image: "/media/showcase-heart-couple.jpg", sort: 4 },
 ];
 
 const products = [

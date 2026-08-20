@@ -18,6 +18,11 @@ prisma/dev.db-journal
 public/uploads/*
 !public/uploads/.gitkeep
 
+# heavy media — kept local only, never pushed (copy manually when deploying)
+assets/
+public/media/*
+!public/media/README.md
+
 # misc
 .DS_Store
 *.tsbuildinfo

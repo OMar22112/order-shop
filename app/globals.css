@@ -14,16 +14,18 @@
   --color-burnt-deep: #241509;
   --color-oak: #c08a4e;
   --color-oak-light: #d9a86b;
-  --color-sand: #f1e7d4;
-  --color-paper: #f7f0e3;
+  /* white-ground redesign: paper = pure white (cards/light text), sand keeps
+     a faint warm tint so inputs and fills stay distinguishable on white */
+  --color-sand: #f6f3ec;
+  --color-paper: #ffffff;
   --color-clay: #a8452c;
   --color-clay-deep: #8a3a24;
   --color-palm: #4a5d3a;
   --color-brass: #c9a227;
   --color-ink-soft: #6b5138;
 
-  --font-display: var(--font-fraunces), var(--font-aref-ruqaa), serif;
-  --font-body: var(--font-inter), var(--font-tajawal), sans-serif;
+  --font-display: var(--font-fraunces), serif;
+  --font-body: var(--font-inter), sans-serif;
 
   --shadow-lift: 0 14px 40px -18px rgb(54 33 20 / 0.35);
 
@@ -44,18 +46,31 @@ html {
 }
 
 body {
-  background-color: var(--color-sand);
+  background-color: #ffffff;
   color: var(--color-burnt);
   font-family: var(--font-body);
-  /* paper-fibre texture you feel, not see */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* Arabic gets its own modern pairing. Glyph fallthrough from the Latin stack
+   doesn't work: next/font's metric-adjusted fallback (Times-based) can render
+   Arabic, so Arabic glyphs never reached the Arabic font in the stack. */
+html[lang="ar"] {
+  --font-display: var(--font-alexandria), sans-serif;
+  --font-body: var(--font-plex-arabic), sans-serif;
+}
+
+/* The header is a fixed floating pill; every page's first block clears it,
+   except full-bleed sections that deliberately run underneath (home hero).
+   Pages render inside the page-transition wrapper, hence the extra `>` hop. */
+main > * > :first-child:not([data-bleed]) {
+  padding-top: 6rem;
 }
 
 .font-display {
   font-family: var(--font-display);
 }
 
-/* Display type: Fraunces for Latin, Aref Ruqaa glyphs fall through for Arabic */
+/* Display type: Fraunces for Latin, Alexandria for Arabic (via html[lang]) */
 h1, h2, h3, .heading {
   font-family: var(--font-display);
   font-weight: 600;
@@ -65,7 +80,7 @@ h1, h2, h3, .heading {
 :lang(ar) h1, :lang(ar) h2, :lang(ar) h3, :lang(ar) .heading {
   letter-spacing: 0;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
 ::selection {

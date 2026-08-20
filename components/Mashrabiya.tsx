@@ -5,15 +5,8 @@
  */
 
 export function MashrabiyaDivider({ className }: { className?: string }) {
-  return (
-    <div aria-hidden="true" className={`flex items-center gap-4 ${className ?? ""}`}>
-      <span className="h-px flex-1 bg-burnt/20" />
-      <svg viewBox="0 0 120 24" className="h-5 w-auto text-brass" fill="none">
-        <MashrabiyaCells cols={5} />
-      </svg>
-      <span className="h-px flex-1 bg-burnt/20" />
-    </div>
-  );
+  // Plain hairline — the lattice-cell version read as noise between sections.
+  return <div aria-hidden="true" className={`h-px w-full bg-burnt/10 ${className ?? ""}`} />;
 }
 
 export function MashrabiyaBand({ className }: { className?: string }) {

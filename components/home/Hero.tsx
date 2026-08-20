@@ -1,152 +1,150 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { useLocale } from "../LocaleProvider";
+import { IconMute, IconSound } from "../icons";
 
 /**
- * Full-bleed hero over the real market-stall photo. The brand name does a
- * one-time "burn-in": brass strokes draw like a wood-burning pen tracing the
- * letters, then the fill settles in. Repeat visits (same session) skip it.
+ * Full-bleed hero: the showcase photo (full image, blurred-edge cinematic
+ * composite) fills the section edge to edge; a centered headline, subline and
+ * CTA pair sit over it, and the 1:1 workshop ad video floats below them in a
+ * large rounded card that spills past the photo into the next section.
  */
 export default function Hero() {
   const { t } = useLocale();
   const reduced = useReducedMotion();
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", reduced ? "0%" : "18%"]);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
 
-  const [burned] = useState<boolean>(() => {
-    if (typeof window === "undefined") return true;
-    if (window.sessionStorage.getItem("naqsh-burned")) return true;
-    window.sessionStorage.setItem("naqsh-burned", "1");
-    return false;
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (reduced) {
+      v.pause();
+    } else {
+      v.play().catch(() => undefined);
+    }
+  }, [reduced]);
+
+  const rise = (delay: number) => ({
+    initial: { opacity: 0, y: reduced ? 0 : 18 },
+    animate: { opacity: 1, y: 0 },
+    transition: { delay, duration: 0.7, ease: "easeOut" as const },
   });
-  const skipBurn = burned || !!reduced;
+
+  const toggleMute = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    setMuted(v.muted);
+  };
 
   return (
-    <section ref={ref} className="relative flex min-h-[92svh] items-end overflow-hidden">
-      <motion.div style={{ y }} className="absolute inset-0" aria-hidden="true">
+    <section data-bleed className="relative">
+      {/* backdrop stops at the section edge; the video card below overflows it */}
+      <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         <Image
-          src="/media/market-stall-keychains.jpg"
+          src="/media/hero-showcase.jpg"
           alt=""
           fill
           priority
+          quality={95}
           sizes="100vw"
-          className="scale-110 object-cover object-[50%_62%]"
+          className="object-cover"
         />
-      </motion.div>
-      <div
-        className="absolute inset-0 bg-gradient-to-t from-burnt-deep/85 via-burnt-deep/35 to-burnt-deep/10"
-        aria-hidden="true"
-      />
+        <div className="absolute inset-0 bg-gradient-to-b from-burnt-deep/60 via-burnt-deep/25 to-burnt-deep/45" />
+      </div>
 
-      <div className="relative mx-auto w-full max-w-6xl px-4 pb-20 pt-40 sm:px-6">
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: skipBurn ? 0.1 : 1.4, duration: 0.7 }}
-          className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-brass"
-        >
-          {t.hero.kicker}
-        </motion.p>
-
-        <h1 className="max-w-3xl text-paper">
-          <BurnInTitle skip={skipBurn} line1={t.hero.title} line2={t.hero.titleLine2} />
-        </h1>
+      <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center px-5 pt-32 text-center sm:px-8 sm:pt-40">
+        <motion.h1 {...rise(0.1)} className="text-white [text-shadow:0_2px_28px_rgba(36,21,9,0.7)]">
+          <span className="block text-[32px] leading-[1.24] sm:text-[48px] lg:text-[64px]">
+            {t.hero.title}
+            <span className="block">{t.hero.titleLine2}</span>
+          </span>
+        </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: skipBurn ? 0.25 : 1.8, duration: 0.7 }}
-          className="mt-5 max-w-xl text-base leading-relaxed text-paper/85 sm:text-lg"
+          {...rise(0.25)}
+          className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/95 [text-shadow:0_1px_16px_rgba(36,21,9,0.8)] sm:text-lg"
         >
           {t.hero.subtitle}
         </motion.p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: skipBurn ? 0.4 : 2.1, duration: 0.7 }}
-          className="mt-8 flex flex-wrap gap-3"
-        >
-          <Link
-            href="/products"
-            className="press bg-clay px-7 py-3.5 text-sm font-bold text-paper hover:bg-clay-deep"
-          >
-            {t.hero.ctaShop}
-          </Link>
-          <Link
-            href="/#custom-order"
-            className="press border border-paper/60 px-7 py-3.5 text-sm font-bold text-paper hover:border-brass hover:text-brass"
+        <motion.div {...rise(0.4)} className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="#custom-order"
+            className="press inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-base font-bold text-burnt-deep shadow-lift transition-colors hover:bg-sand"
           >
             {t.hero.ctaCustom}
-          </Link>
+            <svg
+              viewBox="0 0 24 24"
+              className="h-4 w-4 rtl:-scale-x-100"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              aria-hidden="true"
+            >
+              <path d="M4 12h15m0 0-6-6m6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
+          <a
+            href="#gallery"
+            className="press inline-flex items-center rounded-full border border-white/45 bg-white/10 px-8 py-3.5 text-base font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+          >
+            {t.hero.ctaGallery}
+          </a>
+        </motion.div>
+
+        <motion.ul
+          {...rise(0.55)}
+          className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/85 [text-shadow:0_1px_10px_rgba(36,21,9,0.8)]"
+        >
+          {t.hero.trust.map((item) => (
+            <li key={item} className="flex items-center gap-1.5">
+              <svg
+                viewBox="0 0 24 24"
+                className="h-4 w-4 text-white"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                aria-hidden="true"
+              >
+                <path d="m5 13 4.5 4.5L19 7" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              {item}
+            </li>
+          ))}
+        </motion.ul>
+
+        {/* the ad video floats over the seam between the photo and the next section */}
+        <motion.div
+          {...rise(0.7)}
+          className="relative z-10 -mb-20 mt-10 w-full max-w-[660px] sm:-mb-36 sm:mt-14"
+        >
+          <div className="relative aspect-square overflow-hidden rounded-2xl bg-burnt-deep shadow-[0_36px_90px_-18px_rgba(36,21,9,0.55)] ring-1 ring-white/25">
+            <video
+              ref={videoRef}
+              src="/media/wood-shop-ad-1x1.mp4"
+              autoPlay
+              muted={muted}
+              loop
+              playsInline
+              preload="metadata"
+              className="block h-full w-full object-cover"
+              aria-label={t.story.videoLabel}
+            />
+            <button
+              onClick={toggleMute}
+              aria-label={muted ? t.story.unmuteVideo : t.story.muteVideo}
+              className="press absolute bottom-4 end-4 flex h-11 w-11 items-center justify-center rounded-full bg-burnt-deep/60 text-paper backdrop-blur-sm transition-colors hover:bg-burnt-deep/80"
+            >
+              {muted ? <IconMute className="h-5 w-5" /> : <IconSound className="h-5 w-5" />}
+            </button>
+          </div>
         </motion.div>
       </div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: skipBurn ? 1 : 2.6, duration: 1 }}
-        className="absolute bottom-5 start-1/2 flex -translate-x-1/2 flex-col items-center gap-1.5 text-paper/70 rtl:translate-x-1/2"
-        aria-hidden="true"
-      >
-        <span className="text-[11px] tracking-[0.25em]">{t.hero.scrollCue}</span>
-        <motion.span
-          animate={reduced ? {} : { y: [0, 7, 0] }}
-          transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-          className="block h-8 w-px bg-gradient-to-b from-brass to-transparent"
-        />
-      </motion.div>
     </section>
-  );
-}
-
-function BurnInTitle({ skip, line1, line2 }: { skip: boolean; line1: string; line2: string }) {
-  if (skip) {
-    return (
-      <span className="block text-[44px] leading-[1.15] sm:text-[64px] lg:text-[84px]">
-        {line1}
-        <span className="block text-brass">{line2}</span>
-      </span>
-    );
-  }
-  return (
-    <span className="block text-[44px] leading-[1.15] sm:text-[64px] lg:text-[84px]">
-      <motion.span
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.6, ease: "easeOut" }}
-        className="block"
-        style={{
-          WebkitTextStroke: "1px var(--color-brass)",
-        }}
-      >
-        <motion.span
-          initial={{ color: "rgba(247,240,227,0)", textShadow: "0 0 18px rgba(201,162,39,0.9)" }}
-          animate={{ color: "rgba(247,240,227,1)", textShadow: "0 0 0px rgba(201,162,39,0)" }}
-          transition={{ delay: 0.7, duration: 1.1 }}
-        >
-          {line1}
-        </motion.span>
-      </motion.span>
-      <motion.span
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5, duration: 1.4 }}
-        className="block"
-      >
-        <motion.span
-          initial={{ color: "rgba(201,162,39,0)", textShadow: "0 0 18px rgba(201,162,39,0.9)" }}
-          animate={{ color: "rgba(201,162,39,1)", textShadow: "0 0 0px rgba(201,162,39,0)" }}
-          transition={{ delay: 1.1, duration: 1.1 }}
-        >
-          {line2}
-        </motion.span>
-      </motion.span>
-    </span>
   );
 }

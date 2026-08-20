@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { Fraunces, Inter, Aref_Ruqaa, Tajawal } from "next/font/google";
+import { Fraunces, Inter, Alexandria, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { dictionaries, dirOf, DEFAULT_LOCALE, LOCALE_COOKIE } from "@/lib/i18n";
 import type { Locale } from "@/lib/types";
 import { LocaleProvider } from "@/components/LocaleProvider";
@@ -19,16 +19,15 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
 });
-const arefRuqaa = Aref_Ruqaa({
+const alexandria = Alexandria({
   subsets: ["arabic"],
-  weight: ["400", "700"],
-  variable: "--font-aref-ruqaa",
+  variable: "--font-alexandria",
   display: "swap",
 });
-const tajawal = Tajawal({
+const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
   weight: ["400", "500", "700"],
-  variable: "--font-tajawal",
+  variable: "--font-plex-arabic",
   display: "swap",
 });
 
@@ -45,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Naqsh Siwa نقش سيوة",
-    images: [{ url: "/media/market-stall-keychains.jpg", width: 1200, height: 1200 }],
+    images: [{ url: "/media/hero-showcase.jpg", width: 2400, height: 2255 }],
   },
 };
 
@@ -85,7 +84,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={dirOf(locale)}
-      className={`${fraunces.variable} ${inter.variable} ${arefRuqaa.variable} ${tajawal.variable}`}
+      className={`${fraunces.variable} ${inter.variable} ${alexandria.variable} ${plexArabic.variable}`}
     >
       <body className="min-h-screen antialiased">
         <script

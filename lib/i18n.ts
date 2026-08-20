@@ -30,7 +30,9 @@ const ar = {
     subtitle:
       "قطع خشبية تُقطع وتُحفر وتُصقل يدويًا في ورشتنا بسيوة — ميداليات، قواعد أكواب، ولوحات تحمل حكاياتكم.",
     ctaShop: "تسوّق القطع",
-    ctaCustom: "اطلب قطعة خاصة",
+    ctaCustom: "اطلب قطعتك",
+    ctaGallery: "شاهد أعمالنا",
+    trust: ["صناعة يدوية في سيوة", "شحن لكل مصر", "الدفع عند الاستلام"],
     scrollCue: "انزل لتعرف الحكاية",
   },
   story: {
@@ -39,6 +41,12 @@ const ar = {
     p1: "في ورشة صغيرة بين نخيل سيوة، نختار الخشب قطعةً قطعة: زيتون معمّر، جريد نخل، وألواح بحوافها الحية. ثم يبدأ الحفر — بالنار والصبر — حتى يظهر الاسم أو الرسم كأنه نبت في الخشب من البداية.",
     p2: "كل قطعة تخرج من هنا تحمل أثر اليد التي صنعتها: حلقات النمو، عقد الخشب، وحرق الحواف. لا توجد نسختان متطابقتان، وهذا هو المقصود.",
     videoLabel: "شاهد الشغل من داخل الورشة",
+    photoCaption: "كوب قهوة محفور بالحرق اليدوي — من شغل الورشة",
+    points: [
+      { title: "حفر بالنار", text: "ليزر وحرق يدوي، خطًا خطًا" },
+      { title: "خشب سيوي أصلي", text: "زيتون معمّر وجريد نخل" },
+      { title: "لا قطعتان تتشابهان", text: "كل قطعة بحلقاتها وعقدها" },
+    ],
     playVideo: "تشغيل الفيديو",
     pauseVideo: "إيقاف",
     muteVideo: "كتم الصوت",
@@ -74,6 +82,7 @@ const ar = {
     description: "اوصف القطعة التي تريدها",
     descriptionPlaceholder: "مثال: لوحة باسم العائلة بعرض ٦٠ سم لغرفة الجلوس…",
     reference: "صورة مرجعية (اختياري)",
+    uploadHint: "اضغط لاختيار صورة — JPG / PNG / WebP",
     submit: "أرسل الطلب",
     submitting: "جاري الإرسال…",
     success: "وصلنا طلبك! سنكلمك على واتساب قريبًا.",
@@ -251,7 +260,9 @@ const en: typeof ar = {
     subtitle:
       "Wooden pieces cut, engraved, and finished by hand in our Siwa workshop — keychains, coasters, and signs that carry your stories.",
     ctaShop: "Shop the pieces",
-    ctaCustom: "Order a custom piece",
+    ctaCustom: "Order your piece",
+    ctaGallery: "See our work",
+    trust: ["Handmade in Siwa", "Ships across Egypt", "Cash on delivery"],
     scrollCue: "Scroll for the story",
   },
   story: {
@@ -260,6 +271,12 @@ const en: typeof ar = {
     p1: "In a small workshop among Siwa's palms, we choose the wood piece by piece: old olive, palm wood, and slabs with their live edges. Then the engraving begins — with fire and patience — until the name or drawing looks like it grew in the wood from the start.",
     p2: "Every piece that leaves here carries the mark of the hand that made it: growth rings, knots, scorched edges. No two are identical — and that's the point.",
     videoLabel: "Watch the work from inside the workshop",
+    photoCaption: "A hand-burned engraved coffee mug — from the workshop",
+    points: [
+      { title: "Engraved with fire", text: "Laser and hand burning, line by line" },
+      { title: "Real Siwan wood", text: "Old olive and palm wood" },
+      { title: "No two pieces alike", text: "Each with its own rings and knots" },
+    ],
     playVideo: "Play video",
     pauseVideo: "Pause",
     muteVideo: "Mute",
@@ -295,6 +312,7 @@ const en: typeof ar = {
     description: "Describe the piece you want",
     descriptionPlaceholder: "e.g. A 60 cm family-name sign for the living room…",
     reference: "Reference image (optional)",
+    uploadHint: "Click to choose an image — JPG / PNG / WebP",
     submit: "Send request",
     submitting: "Sending…",
     success: "Got it! We'll message you on WhatsApp soon.",

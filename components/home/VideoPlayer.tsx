@@ -61,11 +61,10 @@ export default function VideoPlayer() {
   };
 
   return (
-    <div ref={wrapRef} className="group relative overflow-hidden">
+    <div ref={wrapRef} className="group relative h-full w-full overflow-hidden">
       <video
         ref={videoRef}
-        src="/media/workshop-video.mp4"
-        poster="/media/live-edge-sign-workbench.jpg"
+        src="/media/wood-shop-ad-1x1.mp4"
         preload="metadata"
         muted={muted}
         loop

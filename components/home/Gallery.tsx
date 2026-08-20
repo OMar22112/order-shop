@@ -8,48 +8,57 @@ import Reveal from "../Reveal";
 import { MashrabiyaDivider } from "../Mashrabiya";
 import { IconClose } from "../icons";
 
-type Shot = { src: string; altAr: string; altEn: string; ratio: string; pos: string; rot: string };
+type Shot = { src: string; altAr: string; altEn: string; ratio: string; pos: string };
 
-/**
- * Masonry of the few real photos — each appears once full and once as a
- * tight detail crop, so the wall feels rich without repeating itself.
- */
+/** Masonry of real finished pieces — the proof-of-craft wall. */
 const SHOTS: Shot[] = [
+  {
+    src: "/media/showcase-wedding-slice.jpg",
+    altAr: "شريحة خشب محفورة لعروسين مع زخارف الورد",
+    altEn: "Engraved wood slice of a couple framed with flowers",
+    ratio: "aspect-square", pos: "object-center",
+  },
+  {
+    src: "/media/showcase-better-days-slice.jpg",
+    altAr: "شريحة كبيرة بحروف مزخرفة محفورة بالحرق",
+    altEn: "Large slice with ornate burnt lettering",
+    ratio: "aspect-[3/4]", pos: "object-center",
+  },
+  {
+    src: "/media/showcase-coffee-mug.jpg",
+    altAr: "كوب خشبي منحوت ومحفور يدويًا",
+    altEn: "A hand-carved and engraved wooden mug",
+    ratio: "aspect-square", pos: "object-center",
+  },
+  {
+    src: "/media/showcase-heart-couple.jpg",
+    altAr: "قلب خشبي محفور لعروسين على ضوء المصباح في الورشة",
+    altEn: "Heart-shaped couple engraving in the lamp-lit workshop",
+    ratio: "aspect-[4/5]", pos: "object-center",
+  },
+  {
+    src: "/media/showcase-portrait-slice.jpg",
+    altAr: "بورتريه محفور على شريحة خشب دائرية",
+    altEn: "A portrait engraved on a round wood slice",
+    ratio: "aspect-square", pos: "object-center",
+  },
   {
     src: "/media/market-stall-keychains.jpg",
     altAr: "ميداليات خشبية محفورة على طاولة العرض في سيوة",
     altEn: "Engraved wooden keychains on the market table in Siwa",
-    ratio: "aspect-[4/5]", pos: "object-[50%_75%]", rot: "rotate-[0.7deg]",
+    ratio: "aspect-[4/3]", pos: "object-[50%_75%]",
   },
   {
-    src: "/media/live-edge-sign-workbench.jpg",
-    altAr: "لوحة خشبية بحافة حية على طاولة الورشة أثناء التشطيب",
-    altEn: "A live-edge wooden sign on the workbench during finishing",
-    ratio: "aspect-[3/4]", pos: "object-[45%_50%]", rot: "-rotate-[0.6deg]",
+    src: "/media/showcase-movie-sign.jpg",
+    altAr: "لوحة خشبية محفورة بكلمات أغنية على طاولة الورشة",
+    altEn: "Engraved lyrics sign on the workbench",
+    ratio: "aspect-[3/4]", pos: "object-center",
   },
   {
-    src: "/media/siwa-oasis-poster.jpg",
-    altAr: "ملصق فني لواحة سيوة وقلعة شالي",
-    altEn: "Art poster of Siwa Oasis and Shali Fortress",
-    ratio: "aspect-square", pos: "object-[50%_30%]", rot: "rotate-[0.5deg]",
-  },
-  {
-    src: "/media/market-stall-keychains.jpg",
-    altAr: "أساور مضفورة ملونة بجانب شرائح الخشب الخام",
-    altEn: "Colourful braided bracelets beside raw wood slices",
-    ratio: "aspect-[3/4]", pos: "object-[88%_35%]", rot: "-rotate-[0.8deg]",
-  },
-  {
-    src: "/media/live-edge-sign-workbench.jpg",
-    altAr: "تفاصيل الحواف المحروقة وحبيبات خشب الأرز",
-    altEn: "Detail of scorched edges and cedar grain",
-    ratio: "aspect-[4/3]", pos: "object-[70%_75%]", rot: "rotate-[0.4deg]",
-  },
-  {
-    src: "/media/market-stall-keychains.jpg",
-    altAr: "سلة شرائح الخشب الخام قبل الحفر",
-    altEn: "A basket of raw wood slices before engraving",
-    ratio: "aspect-square", pos: "object-[12%_30%]", rot: "-rotate-[0.5deg]",
+    src: "/media/showcase-dated-coaster.jpg",
+    altAr: "قاعدة كوب تذكارية بتاريخ الزفاف على حاملها",
+    altEn: "A keepsake wedding coaster with its date, on a stand",
+    ratio: "aspect-square", pos: "object-center",
   },
 ];
 
@@ -75,7 +84,7 @@ export default function Gallery() {
   }, [openIdx, close]);
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+    <section id="gallery" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6 sm:py-28">
       <MashrabiyaDivider className="mb-14" />
       <Reveal>
         <p className="mb-2 text-sm font-semibold uppercase tracking-[0.3em] text-clay">
@@ -92,7 +101,7 @@ export default function Gallery() {
               <button
                 onClick={() => setOpenIdx(i)}
                 aria-label={`${t.gallery.viewImage}: ${alt}`}
-                className={`group relative block w-full overflow-hidden ${shot.ratio} ${shot.rot}`}
+                className={`group relative block w-full overflow-hidden rounded-lg ${shot.ratio}`}
               >
                 <Image
                   src={shot.src}
